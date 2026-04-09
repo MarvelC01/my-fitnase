@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FITNASE</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a12; color: #ccc; font-family: Arial, sans-serif; }
+  a { text-decoration: none; color: inherit; }
+
+  header {
+    background: rgba(10,10,20,0.95);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 48px;
+    border-bottom: 1px solid #1e1e30;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .logo { font-size: 26px; font-weight: 900; color: #fff; letter-spacing: 1px; }
+  .logo span { color: #7c6af7; }
+  nav { display: flex; gap: 24px; }
+  nav a { font-size: 13px; color: #999; transition: color 0.2s; }
+  nav a:hover { color: #7c6af7; }
+  .btn {
+    background: #7c6af7;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 13px;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: #6455d4; }
+
+  /* HERO */
+  .hero {
+    display: flex;
+    min-height: 500px;
+    background: #0a0a12;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124,106,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-left {
+    flex: 1;
+    padding: 90px 60px 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    position: relative;
+  }
+  .since {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #7c6af7;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .since::before { content: ''; width: 24px; height: 2px; background: #7c6af7; display: inline-block; }
+  .hero-left h1 {
+    font-size: 62px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .hero-left h1 em { color: #7c6af7; font-style: normal; }
+  .hero-left p { color: #888; max-width: 360px; line-height: 1.8; font-size: 14px; }
+  .hero-actions { display: flex; gap: 14px; align-items: center; }
+  .btn-outline {
+    border: 1px solid #333;
+    color: #aaa;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: #7c6af7; color: #7c6af7; }
+
+  /* hero image styled like the why-img: offset border, rounded, contained */
+  .hero-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 60px 60px 20px;
+    position: relative;
+  }
+  .hero-img-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+  }
+  .hero-img-wrap::before {
+    content: '';
+    position: absolute;
+    top: -10px; left: -10px;
+    width: 100%; height: 100%;
+    border: 2px solid #7c6af7;
+    border-radius: 12px;
+    z-index: 0;
+  }
+  .hero-img-wrap img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    filter: brightness(0.9);
+  }
+
+  /* WHY */
+  .why {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+    padding: 90px 80px;
+    background: #0d0d1a;
+  }
+  .why-img { position: relative; flex-shrink: 0; }
+  .why-img img {
+    width: 320px;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+  .why-img::before {
+    content: '';
+    position: absolute;
+    top: -10px; left: -10px;
+    width: 320px; height: 380px;
+    border: 2px solid #7c6af7;
+    border-radius: 12px;
+    z-index: 0;
+  }
+  .why-content { flex: 1; }
+  .label { color: #7c6af7; font-size: 12px; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+  .section-title { font-size: 40px; font-weight: 900; color: #fff; text-transform: uppercase; margin-bottom: 36px; line-height: 1.1; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .feature {
+    background: #10101e;
+    border: 1px solid #1e1e30;
+    border-radius: 10px;
+    padding: 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .feature:hover { border-color: #7c6af7; transform: translateY(-2px); }
+  .feature .icon { font-size: 24px; margin-bottom: 12px; }
+  .feature h4 { color: #fff; font-size: 14px; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
+  .feature p { color: #777; font-size: 13px; line-height: 1.7; }
+
+  /* PROGRAMS */
+  .programs { padding: 90px 80px; background: #0a0a12; }
+  .programs-header { text-align: center; margin-bottom: 52px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: #10101e;
+    border: 1px solid #1e1e30;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: #7c6af7; transform: translateY(-4px); }
+  .card img { width: 100%; height: 180px; object-fit: cover; display: block; filter: brightness(0.9); }
+  .card-body { padding: 20px; }
+  .card-tag {
+    display: inline-block;
+    background: rgba(124,106,247,0.15);
+    color: #9d8ff9;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .card-body h4 { color: #fff; font-size: 15px; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .card-body p { color: #777; font-size: 13px; line-height: 1.6; }
+
+  footer {
+    background: #070710;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 60px;
+    color: #555;
+    font-size: 13px;
+    border-top: 1px solid #1e1e30;
+  }
+  footer .logo-foot { font-size: 20px; font-weight: 900; color: #fff; }
+  footer .logo-foot span { color: #7c6af7; }
+  footer a { color: #555; margin-left: 20px; font-size: 12px; }
+  footer a:hover { color: #7c6af7; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>FIT</span>NASE</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Register</a>
+    <a href="#">Dashboard</a>
+    <a href="#">Services</a>
+    <a href="#">Shop</a>
+    <a href="#">Contact</a>
+  </nav>
+  <a class="btn" href="#">Get Started</a>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="since">Since 1998</p>
+    <h1>Make Your<br><em>Body</em><br>Shape</h1>
+    <p>Structured training programs and nutrition plans designed to help you reach your peak — regardless of where you're starting from.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#">Read More</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="photo1.png" alt="Gym">
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="why-img">
+    <img src="photo2.png" alt="Training">
+  </div>
+  <div class="why-content">
+    <p class="label">Our Best Features</p>
+    <h2 class="section-title">Why Choose Us?</h2>
+    <div class="features">
+      <div class="feature">
+        <div class="icon">💪</div>
+        <h4>Progression</h4>
+        <p>Track your growth and hit new milestones every week with structured plans.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🏋️</div>
+        <h4>Workout</h4>
+        <p>Expert-designed workouts for every fitness level, beginner to advanced.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🥗</div>
+        <h4>Nutrition</h4>
+        <p>Personalized meal plans to fuel your performance and recovery.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🥋</div>
+        <h4>Self Defence</h4>
+        <p>Learn practical self-defence skills from certified professional trainers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="programs">
+  <div class="programs-header">
+    <p class="label">Our Services</p>
+    <h2 class="section-title">Training Programs</h2>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <img src="photo3.png" alt="Cardio Strength">
+      <div class="card-body"><span class="card-tag">Cardio</span><h4>Cardio Strength</h4><p>Build endurance and burn fat with high-intensity cardio training sessions.</p></div>
+    </div>
+    <div class="card">
+      <img src="photo4.png" alt="Weight Lifting">
+      <div class="card-body"><span class="card-tag">Strength</span><h4>Weight Lifting</h4><p>Build muscle and increase strength with guided weightlifting programs.</p></div>
+    </div>
+    <div class="card">
+      <img src="photo5.png" alt="Body Balance">
+      <div class="card-body"><span class="card-tag">Balance</span><h4>Body Balance</h4><p>Improve stability, posture, and core strength through balance training.</p></div>
+    </div>
+    <div class="card">
+      <img src="photo6.png" alt="Muscle Stretching">
+      <div class="card-body"><span class="card-tag">Flexibility</span><h4>Muscle Stretching</h4><p>Increase flexibility and prevent injuries with targeted stretching routines.</p></div>
+    </div>
+    <div class="card">
+      <img src="photo7.png" alt="Basic Yoga">
+      <div class="card-body"><span class="card-tag">Wellness</span><h4>Basic Yoga</h4><p>Find balance and calm through foundational yoga poses and breathing.</p></div>
+    </div>
+    <div class="card">
+      <img src="photo8.png" alt="Beginner Pilates">
+      <div class="card-body"><span class="card-tag">Core</span><h4>Beginner Pilates</h4><p>Strengthen your core and improve posture with beginner-friendly pilates.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo-foot"><span>FIT</span>NASE</div>
+  <p>© 2026 FITNASE. All rights reserved.</p>
+  <div>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
